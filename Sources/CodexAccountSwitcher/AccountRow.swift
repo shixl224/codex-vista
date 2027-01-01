@@ -22,67 +22,22 @@ struct AccountRow: View, @preconcurrency Equatable {
             subscriptionTime = DateFormatter()
             subscriptionTime.locale = locale
             subscriptionTime.timeZone = .autoupdatingCurrent
-            subscriptionTime.setLocalizedDateFormatFromTemplate("yMMMdjmm")
+            subscriptionTime.dateFormat = "MMM d, yyyy HH:mm"
 
             resetWithDate = DateFormatter()
             resetWithDate.locale = locale
             resetWithDate.timeZone = .autoupdatingCurrent
-            resetWithDate.setLocalizedDateFormatFromTemplate("MMMdjmm")
+            resetWithDate.dateFormat = "MMM d, HH:mm"
 
             resetTimeOnly = DateFormatter()
             resetTimeOnly.locale = locale
             resetTimeOnly.timeZone = .autoupdatingCurrent
-            resetTimeOnly.setLocalizedDateFormatFromTemplate("jmm")
+            resetTimeOnly.dateFormat = "HH:mm"
         }
     }
 
-    private static var formatterCache: [String: Formatters] = [:]
-    private static var installedCacheInvalidation = false
-
-    private static func installCacheInvalidationIfNeeded() {
-        guard !installedCacheInvalidation else { return }
-        installedCacheInvalidation = true
-        for name in [NSLocale.currentLocaleDidChangeNotification, Notification.Name.NSSystemTimeZoneDidChange] {
-            _ = NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { _ in
-                Task { @MainActor in
-                    formatterCache.removeAll()
-                }
-            }
-        }
-    }
-
-    private static func formatters(for language: AppLanguage) -> Formatters {
-        installCacheInvalidationIfNeeded()
-        let locale: Locale
-        let key: String
-        switch language {
-        case .simplifiedChinese:
-            key = "zh_CN"
-            locale = Locale(identifier: key)
-        case .english:
-            key = "en_US"
-            locale = Locale(identifier: key)
-        case .italian:
-            key = "it_IT"
-            locale = Locale(identifier: key)
-        case .system:
-            switch L10n.resolvedSystemLanguage {
-            case .simplifiedChinese:
-                key = "zh_CN"
-                locale = Locale(identifier: key)
-            case .italian:
-                key = "it_IT"
-                locale = Locale(identifier: key)
-            case .english, .system:
-                locale = .autoupdatingCurrent
-                key = "sys:\(locale.identifier)"
-            }
-        }
-        if let cached = formatterCache[key] { return cached }
-        let created = Formatters(locale: locale)
-        formatterCache[key] = created
-        return created
-    }
+    // Preserve the Mac's time zone while fixing month names and time notation.
+    private static let englishFormatters = Formatters(locale: Locale(identifier: "en_US_POSIX"))
 
     let account: AccountProfile
     let usageState: UsageViewState
@@ -116,7 +71,7 @@ struct AccountRow: View, @preconcurrency Equatable {
     }
 
     var body: some View {
-        let fmt = Self.formatters(for: language)
+        let fmt = Self.englishFormatters
         let title = account.preferredTitle
         HStack(alignment: .center, spacing: 10) {
             BrandMark(name: account.provider.rawValue, size: 24)
@@ -224,7 +179,7 @@ struct AccountRow: View, @preconcurrency Equatable {
                         resetsAt: usage.fiveHourResetsAt,
                         includesDate: false,
                         formatters: fmt,
-                        labelWidth: 79
+                        labelWidth: 62
                     )
                 }
                 limitRow(
@@ -233,7 +188,7 @@ struct AccountRow: View, @preconcurrency Equatable {
                     resetsAt: usage.resetsAt,
                     includesDate: true,
                     formatters: fmt,
-                    labelWidth: 79
+                    labelWidth: 62
                 )
                 ForEach(secondaryGroups, id: \.name) { group in
                     if let remaining = group.fiveHourRemainingPercent {
@@ -243,7 +198,7 @@ struct AccountRow: View, @preconcurrency Equatable {
                             resetsAt: group.fiveHourResetsAt,
                             includesDate: false,
                             formatters: fmt,
-                            labelWidth: 79
+                            labelWidth: 62
                         )
                     }
                     limitRow(
@@ -252,7 +207,7 @@ struct AccountRow: View, @preconcurrency Equatable {
                         resetsAt: group.resetsAt,
                         includesDate: true,
                         formatters: fmt,
-                        labelWidth: 79
+                        labelWidth: 62
                     )
                 }
             }
@@ -362,7 +317,7 @@ struct AccountRow: View, @preconcurrency Equatable {
             .foregroundStyle(.secondary)
             .lineLimit(1)
             .minimumScaleFactor(0.88)
-            .frame(width: 94, alignment: .trailing)
+            .frame(width: 105, alignment: .trailing)
         }
     }
 

@@ -44,9 +44,3 @@ struct BrandMark: View {
         }.frame(width:size,height:size).accessibilityHidden(true)
     }
 }
-
-extension AppLanguage {
-    var vistaChinese: Bool {
-        self == .simplifiedChinese || (self == .system && L10n.resolvedSystemLanguage == .simplifiedChinese)
-    }
-}

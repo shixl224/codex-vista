@@ -78,22 +78,6 @@ struct SettingsView: View {
                 .pickerStyle(.menu)
                 .fixedSize()
             }
-            rowDivider
-            settingRow("language") {
-                Picker(model.text("language"), selection: Binding(
-                    get: { model.settings.language },
-                    set: { language in Task { await model.setLanguage(language) } }
-                )) {
-                    Text(model.text("system_default")).tag(AppLanguage.system)
-                    Text(model.text("english")).tag(AppLanguage.english)
-                    Text(model.text("simplified_chinese")).tag(AppLanguage.simplifiedChinese)
-                    Text(model.text("italian")).tag(AppLanguage.italian)
-                }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .fixedSize()
-            }
-
             sectionLabel("settings_automation")
             settingRow("auto_reset") {
                 settingSwitch("auto_reset", isOn: Binding(
@@ -127,9 +111,9 @@ struct SettingsView: View {
 
             Divider().padding(.top, 10)
             HStack {
-                Text("Codex Vista  ·  1.1.1").fontWeight(.medium)
+                Text("Codex Vista  ·  1.1.2").fontWeight(.medium)
                 Spacer()
-                Link("GitHub ↗  v0.2.7", destination: URL(string: "https://github.com/liuzhao1225/codex-account-switcher/tree/v0.2.7")!)
+                Link("GitHub ↗", destination: URL(string: "https://github.com/shixl224/codex-vista")!)
             }.font(.caption).foregroundStyle(.secondary).padding(14)
         }
         .padding(.bottom, 6)

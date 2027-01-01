@@ -41,6 +41,7 @@ import SwitcherCore
         }
         try enc.encode(UsageCache(entries:entries)).write(to:root.appendingPathComponent("usage-cache.json"))
         var settings = AppSettings.default
+        // Simulate an upstream profile saved with a non-English preference.
         settings.language = .simplifiedChinese
         settings.showsFiveHourUsage = true
         try enc.encode(settings).write(to:root.appendingPathComponent("settings.json"))
@@ -48,9 +49,12 @@ import SwitcherCore
         model.companion = true
         _ = try model.loadDisplayCache()
         #expect(model.accounts.count == 3)
+        #expect(model.text("settings") == "Settings")
+        #expect(model.text("resets") == "Resets")
+        #expect(model.text("quit") == "Quit")
         if let folder = ProcessInfo.processInfo.environment["VISTA_LAYOUT_CHECK"] {
             for dark in [false,true] {
-                let view = MenuBarPopover(model:model).environment(\.colorScheme,dark ? .dark : .light)
+                let view = MenuBarPopover(model:model).environment(\.locale, Locale(identifier: "zh_CN")).environment(\.colorScheme,dark ? .dark : .light)
                 let host = NSHostingView(rootView:view)
                 host.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
                 host.frame = NSRect(origin:.zero,size:host.fittingSize)

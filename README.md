@@ -1,54 +1,61 @@
-<p align="center"><img src="docs/icon.png" alt="Codex Vista 双环图标" width="100"></p>
+<p align="center"><img src="docs/icon.png" alt="Codex Vista interlocking rings" width="100"></p>
 
 # Codex Vista
 
-在 macOS 菜单栏里查看 Codex 和 Antigravity 的剩余额度、重置时间与当前账号。点击其他账号后，先确认再切换。
+Check remaining quotas and switch between Codex and Antigravity CLI accounts from the macOS menu bar. The interface stays in English regardless of your Mac’s language. Reset times use your local time zone.
 
-[下载 Mac 版](https://github.com/shixl224/codex-vista/releases/latest) · [致谢](ACKNOWLEDGEMENTS.md) · [MIT 许可证](LICENSE)
+[Download for Apple Silicon](https://github.com/shixl224/codex-vista/releases/latest) · [Build from source](#build-from-source) · [Acknowledgements](ACKNOWLEDGEMENTS.md) · [MIT license](LICENSE)
 
-| 浅色模式 | 深色模式 |
+| Light mode | Dark mode |
 | :---: | :---: |
-| ![浅色模式下的菜单栏面板](docs/light.png) | ![深色模式下的菜单栏面板](docs/dark.png) |
+| ![Light menu showing example quotas](docs/light.png) | ![Dark menu showing example quotas](docs/dark.png) |
 
-上图使用虚构账号和测试数据。
+The screenshots use fictional accounts and sample data.
 
-## 安装
+## Install
 
-发布的 ZIP 适用于 **Apple Silicon Mac，macOS 14 或更高版本**。解压后，将 `Codex Vista.app` 拖入「应用程序」，打开后点击菜单栏里的双环图标。
+The ZIP requires **macOS 14 or later on Apple Silicon**. This build uses an ad hoc signature and has no Apple notarization. macOS may block the downloaded app. You can also review the code and build it locally.
 
-这是本地临时签名构建，未使用 Apple Developer ID 签名，也未经过 Apple 公证。macOS 可能阻止打开从网上下载的版本。可以先核对发布页的 SHA-256，或审阅源码后自行构建。
+1. Download the ZIP and `SHA256SUMS.txt` from the same [release](https://github.com/shixl224/codex-vista/releases/latest). In the download directory, run `shasum -a 256 -c SHA256SUMS.txt`.
+2. Quit any running copy of Vista, unzip the archive, and drag `Codex Vista.app` into Applications.
+3. Open the app and click the **interlocking rings** in the menu bar.
 
-## 使用
+### Requirements
 
-- **查看额度**　进度条显示剩余比例。支持 5 小时和 7 天窗口，实际显示取决于服务返回的数据。右键点击面板可以隐藏或恢复额度。
-- **识别账号**　浅蓝底色标记当前账号。进入「管理账号」点击铅笔即可设置昵称。
-- **切换账号**　先保存工作并等待正在运行的任务结束。切换 Codex 账号会尝试关闭并重新打开桌面客户端，原有会话能否继续取决于客户端和账号。切换 Antigravity 账号适用于 CLI。
-- **从原版切换**　Vista 沿用 Codex Account Switcher 的本地账号和设置。原版运行时，Vista 会先进入只读预览。点击右上角的眼睛，按提示退出原版并启用管理。如果只想试用，保持只读即可。
-- **依赖**　Codex 需要可用的 Codex CLI 或包含 CLI 的桌面端。Antigravity 需要支持 `login` 与 `usage --json` 的 CLI。CodexBar 为可选项，未检测到本地图标时会使用系统符号。
+- **Codex** uses the Codex CLI or a compatible desktop app that bundles it.
+- **Antigravity** requires a CLI version that supports `login` and `usage --json`.
+- **CodexBar** is optional. Vista uses provider icons from a local installation when available and falls back to macOS symbols.
 
-## 数据与更新
+## Using Vista
 
-账号、登录信息、设置和用量缓存在本机保存。管理模式会读取和更新本地登录状态，并通过相应服务查询用量。请勿公开账号目录、认证文件或带有真实邮箱的截图。Vista 与原版共享数据，请避免并行管理，同步修改和删除账号会影响原版。
+| Action | How it works |
+| --- | --- |
+| Check quotas | Bars show the percentage remaining in the 5-hour and 7-day windows when available. Right-click the panel to hide or show quotas. |
+| Identify accounts | A blue highlight marks the active account for each service. Choose **Manage Accounts** and click the pencil to give an account a recognizable name. |
+| Switch accounts | Select another account and confirm. Save your work first. Switching Codex accounts can close and reopen the desktop app and interrupt running tasks. Antigravity changes apply to new CLI sessions. |
+| Preview existing accounts | If Codex Account Switcher is running, Vista opens in read-only mode. Click the eye icon to quit the original app and enable management after pending actions finish. |
 
-本版没有自动更新功能。新版本会在 [Releases](https://github.com/shixl224/codex-vista/releases) 发布。
+### Local data and updates
 
-## 从源码构建
+Vista shares its account store and settings with Codex Account Switcher. Changes to saved accounts, including removals, affect both apps. Avoid managing the same accounts in both apps at once.
 
-需要 Swift 6.2 或更新版本、macOS SDK 和 Xcode 或相应的 Command Line Tools。在仓库根目录运行以下命令。
+Vista saves account profiles, credentials, settings, and usage caches on your Mac. It contacts the relevant services to refresh account information. Keep authentication files and private account details out of screenshots and bug reports.
+
+For updates, download a new build from [Releases](https://github.com/shixl224/codex-vista/releases). Vista does not install updates automatically.
+
+## Build from source
+
+Use Swift 6.2 or later and the macOS SDK from Xcode or the Command Line Tools. From the repository root, run the build and test scripts.
 
 ```sh
 zsh scripts/vista-build.sh
 zsh scripts/run-tests.sh
 ```
 
-应用输出到 `dist/Codex Vista.app`，默认按当前 Mac 的架构编译。仓库提供 macOS 版，未打包 Windows 客户端。
+The build produces `dist/Codex Vista.app` for the architecture of the build machine.
 
-## 致谢
+## Credits
 
-特别感谢 [Zhao Liu（liuzhao1225）](https://github.com/liuzhao1225) 和 [Codex Account Switcher](https://github.com/liuzhao1225/codex-account-switcher) 的所有贡献者。原作的账号切换、额度查询和简洁布局构成了 Vista 的基础。
+Thank you to [Zhao Liu](https://github.com/liuzhao1225) and the contributors to [Codex Account Switcher](https://github.com/liuzhao1225/codex-account-switcher). Their work on account switching, quota reporting, and the compact menu bar interface made Vista possible.
 
-本项目从 [v0.2.7](https://github.com/liuzhao1225/codex-account-switcher/tree/v0.2.7) 独立修改而来，保留原作的 MIT 版权声明。感谢 [CodexBar](https://github.com/steipete/CodexBar) 提供可在本机使用的图标资源。详见[完整致谢](ACKNOWLEDGEMENTS.md)。
-
----
-
-**English** · Codex Vista is a compact, independent macOS menu bar adaptation of Codex Account Switcher v0.2.7. Check remaining quotas and reset times, rename accounts, or switch after confirmation. The original app and Vista use the same local account store. Vista starts in read-only mode while the original app is running. The Apple Silicon download is ad-hoc signed and has no Apple notarization. Build from source with Swift 6.2+ using the commands above.
+Vista is an independent macOS adaptation of [v0.2.7](https://github.com/liuzhao1225/codex-account-switcher/tree/v0.2.7). It preserves the upstream [MIT license](LICENSE). See the [acknowledgements](ACKNOWLEDGEMENTS.md) for project credits and a summary of changes.

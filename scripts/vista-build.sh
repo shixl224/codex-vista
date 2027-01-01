@@ -17,16 +17,16 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>Codex Vista</string>
 <key>CFBundleDisplayName</key><string>Codex Vista</string>
 <key>CFBundleIdentifier</key><string>io.github.xl-s224.codex-vista</string>
-<key>CFBundleVersion</key><string>3</string>
-<key>CFBundleShortVersionString</key><string>1.1.1</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>1.1.2</string>
 <key>CFBundleIconFile</key><string>AppIcon.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleExecutable</key><string>CodexVista</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
-<key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
-<key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>en</string><string>it</string></array>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string></array>
 <key>NSHumanReadableCopyright</key><string>Based on Codex Account Switcher v0.2.7 · MIT · Zhao Liu</string>
 </dict></plist>
 PLIST

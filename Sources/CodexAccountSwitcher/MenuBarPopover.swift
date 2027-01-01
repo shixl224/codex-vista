@@ -6,7 +6,6 @@ struct MenuBarPopover: View {
     @ObservedObject var model: AppModel
     @AppStorage("vista.hideLimits") private var hideLimits = false
     @ViewState private var confirm = false
-    private var zh: Bool { model.settings.language.vistaChinese }
     @ViewState private var page: PopoverPage = .accounts
     @ViewState private var accountListMaxHeight = Self.accountListMaxHeight(on: NSScreen.main)
 
@@ -52,19 +51,20 @@ struct MenuBarPopover: View {
             }
         }
         .frame(width: 400)
+        .environment(\.locale, Locale(identifier: "en_US"))
         .contextMenu {
-            Button(hideLimits ? (zh ? "显示额度" : "Show limits") : (zh ? "隐藏额度" : "Hide limits")) {
+            Button(hideLimits ? "Show Quotas" : "Hide Quotas") {
                 hideLimits.toggle()
             }
         }
         .background(Color(nsColor: .windowBackgroundColor))
-        .confirmationDialog(zh ? "启用账号管理" : "Enable management", isPresented: $confirm) {
-            Button(zh ? "退出原版并启用管理" : "Quit original and enable") {
+        .confirmationDialog("Enable Account Management", isPresented: $confirm) {
+            Button("Quit Original and Enable Management") {
                 Task { await model.enableManagement() }
             }
             Button(model.text("cancel"),role: .cancel) {}
         } message: {
-            Text(zh ? "目前只读显示原版数据。启用管理会请求退出原版切换器，继续使用已有账号和设置。请先等原版操作完成。此步骤不会切换账号。" : "Previewing original data. Finish pending actions before closing the original switcher. This keeps the current account.")
+            Text("Vista is showing a read-only preview. Finish any pending actions in Codex Account Switcher before quitting it. Vista will keep your current account and settings.")
         }
         .onAppear {
             page = model.isAddingAccount ? .manageAccounts : .accounts
@@ -80,7 +80,7 @@ struct MenuBarPopover: View {
     private var accountPage: some View {
         VStack(spacing: 0) {
             if model.companion && (model.cacheFailed || (model.lastSample?.timeIntervalSinceNow ?? 0) < -660) {
-                Text(zh ? "原版数据未刷新，请检查原版或启用管理" : "Preview data is stale. Check the original app.")
+                Text("Preview data is out of date. Check Codex Account Switcher.")
                     .font(.caption).foregroundStyle(.orange).padding(8)
             }
             if !model.activeIdentityConfirmed || !model.antigravityActiveIdentityConfirmed {
@@ -170,7 +170,7 @@ struct MenuBarPopover: View {
                             Button { confirm = true } label: {
                                 Image(systemName:"eye").font(.system(size:11)).foregroundStyle(.secondary)
                             }.buttonStyle(.plain).padding(.trailing,10)
-                             .help(zh ? "只读预览 · 点击启用账号管理" : "Read-only preview · Enable management")
+                             .help("Read-only preview · Enable account management")
                         }
                     }
                 }

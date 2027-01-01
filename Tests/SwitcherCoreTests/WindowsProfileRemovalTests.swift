@@ -152,7 +152,7 @@ private struct RemovalFixture {
 
     func longCache(in home: URL, readOnly: Bool = false) throws -> URL {
         var directory = home
-        var components = [".tmp", "plugins", "unicode-鴨-é"]
+        var components = [".tmp", "plugins", "unicode-\u{9D28}-é"]
         while directory.path.utf16.count < 310 || !components.isEmpty {
             directory.append(path: components.isEmpty ? "nested-plugin-reference" : components.removeFirst())
             guard wide(directory, { CreateDirectoryW($0, nil) }) else { throw winError() }

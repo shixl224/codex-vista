@@ -142,7 +142,7 @@ struct BackgroundPollingAndSettingsTests {
         #expect(fixture.model.snapshot(includeStrings: false).error != nil)
     }
 
-    @Test func hostInitializeSendsSingleSnapshotInSavedLanguageAndDeduplicatesStrings() async throws {
+    @Test func hostKeepsEnglishStringsWithLegacyPreferencesAndDeduplicatesSnapshots() async throws {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("switcher-host-test-\(UUID())")
         let dataURL = root.appendingPathComponent("data")
@@ -170,7 +170,7 @@ struct BackgroundPollingAndSettingsTests {
         let initSnapshots = initEnvelopes.filter { $0.kind == "snapshot" }
         #expect(initSnapshots.count == 1)
         #expect(initSnapshots[0].state?.settings.language == "simplifiedChinese")
-        #expect(initSnapshots[0].state?.strings?["manage"] == "管理账号")
+        #expect(initSnapshots[0].state?.strings?["manage"] == "Manage Accounts")
         #expect(initEnvelopes.contains { $0.kind == "completed" && $0.id == 1 && $0.error == nil })
 
         host.accept(#"{"id":2,"command":"percentage","value":false}"#)
@@ -187,7 +187,7 @@ struct BackgroundPollingAndSettingsTests {
         let languageSnapshots = languageEnvelopes.filter { $0.kind == "snapshot" }
         #expect(languageSnapshots.count == 1)
         #expect(languageSnapshots[0].state?.settings.language == "italian")
-        #expect(languageSnapshots[0].state?.strings?["manage"] == "Gestisci account")
+        #expect(languageSnapshots[0].state?.strings?["manage"] == "Manage Accounts")
         let snapshotIndex = try #require(languageEnvelopes.firstIndex { $0.kind == "snapshot" })
         let completedIndex = try #require(languageEnvelopes.firstIndex { $0.kind == "completed" && $0.id == 3 })
         #expect(snapshotIndex < completedIndex)
