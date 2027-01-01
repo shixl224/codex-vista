@@ -1,0 +1,16 @@
+.build/
+.swiftpm/
+.tmp/
+dist/
+.DS_Store
+*.xcuserstate
+.env*
+*.app/
+*.zip
+*.dmg
+*.log
+*.jsonl
+auth.json
+accounts.json
+usage-cache.json
+subscription-cache.json
