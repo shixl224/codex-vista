@@ -127,7 +127,7 @@ struct SettingsView: View {
 
             Divider().padding(.top, 10)
             HStack {
-                Text("Codex Vista  ·  1.1").fontWeight(.medium)
+                Text("Codex Vista  ·  1.1.1").fontWeight(.medium)
                 Spacer()
                 Link("GitHub ↗  v0.2.7", destination: URL(string: "https://github.com/liuzhao1225/codex-account-switcher/tree/v0.2.7")!)
             }.font(.caption).foregroundStyle(.secondary).padding(14)

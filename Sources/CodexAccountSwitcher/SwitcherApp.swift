@@ -30,9 +30,10 @@ private struct MenuBarStatusLabel: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            Image(systemName: "chart.bar.xaxis")
-                .symbolRenderingMode(.monochrome)
-                .font(.system(size: 15, weight: .semibold))
+            Image(nsImage: DoubleRing.menuImage)
+                .renderingMode(.template)
+                .frame(width: 18, height: 18)
+                .accessibilityHidden(true)
             if !hideLimits, model.settings.showsMenuBarPercentage,
                let remainingPercent = model.activeRemainingPercent {
                 Text("\(remainingPercent)%")

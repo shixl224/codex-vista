@@ -3,8 +3,9 @@ set -euo pipefail
 cd "${0:A:h:h}"
 mkdir -p .tmp
 export TMPDIR="$PWD/.tmp/" CLANG_MODULE_CACHE_PATH="$PWD/.tmp/clang" SWIFTPM_MODULECACHE_OVERRIDE="$PWD/.tmp/modules"
-swift build --cache-path "$PWD/.tmp/cache" -c release --product CodexAccountSwitcher -Xswiftc -file-prefix-map -Xswiftc "$PWD=." -Xswiftc -debug-prefix-map -Xswiftc "$PWD=."
-swift scripts/vista-icon.swift
+swift build --cache-path "$PWD/.tmp/cache" -c release --product CodexAccountSwitcher -Xswiftc -file-prefix-map -Xswiftc "$PWD=."
+cat Sources/CodexAccountSwitcher/DoubleRing.swift scripts/vista-icon.swift > .tmp/render-icon.swift
+swift .tmp/render-icon.swift
 app="$PWD/dist/Codex Vista.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp .build/release/CodexAccountSwitcher "$app/Contents/MacOS/CodexVista"
@@ -16,8 +17,8 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>Codex Vista</string>
 <key>CFBundleDisplayName</key><string>Codex Vista</string>
 <key>CFBundleIdentifier</key><string>io.github.xl-s224.codex-vista</string>
-<key>CFBundleVersion</key><string>2</string>
-<key>CFBundleShortVersionString</key><string>1.1</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>1.1.1</string>
 <key>CFBundleIconFile</key><string>AppIcon.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleExecutable</key><string>CodexVista</string>

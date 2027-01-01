@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" alt="Codex Vista 双环图标" width="100"></p>
+
 # Codex Vista
 
 在 macOS 菜单栏里查看 Codex 和 Antigravity 的剩余额度、重置时间与当前账号。点击其他账号后，先确认再切换。
@@ -12,7 +14,7 @@
 
 ## 安装
 
-发布的 ZIP 适用于 **Apple Silicon Mac，macOS 14 或更高版本**。解压后，将 `Codex Vista.app` 拖入「应用程序」，打开后点击菜单栏里的柱状图图标。
+发布的 ZIP 适用于 **Apple Silicon Mac，macOS 14 或更高版本**。解压后，将 `Codex Vista.app` 拖入「应用程序」，打开后点击菜单栏里的双环图标。
 
 这是本地临时签名构建，未使用 Apple Developer ID 签名，也未经过 Apple 公证。macOS 可能阻止打开从网上下载的版本。可以先核对发布页的 SHA-256，或审阅源码后自行构建。
 

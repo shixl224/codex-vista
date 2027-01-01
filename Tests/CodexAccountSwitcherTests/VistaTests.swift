@@ -6,6 +6,24 @@ import SwitcherCore
 @testable import CodexAccountSwitcher
 
 @MainActor struct VistaTests {
+    @Test func doubleRingUsesATransparentMenuTemplate() throws {
+        let icon = DoubleRing.menuImage
+        #expect(icon.isTemplate)
+        #expect(icon.size == NSSize(width: 18, height: 18))
+        let data = try #require(icon.tiffRepresentation)
+        let image = try #require(NSBitmapImageRep(data: data))
+        let x = image.pixelsWide
+        let y = image.pixelsHigh
+        func alpha(_ u: Int, _ v: Int) -> CGFloat {
+            image.colorAt(x: u * x / 18, y: v * y / 18)?.alphaComponent ?? 0
+        }
+        #expect(alpha(1, 1) < 0.1)
+        #expect(alpha(6, 11) < 0.1)
+        #expect(alpha(11, 6) < 0.1)
+        #expect(alpha(11, 1) > 0.5)
+        #expect(alpha(6, 16) > 0.5)
+    }
+
     @Test func previewDoesNotWriteToStore() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }

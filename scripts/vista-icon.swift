@@ -1,11 +1,9 @@
-#!/usr/bin/env swift
-// Render the menu-bar chart glyph and its gradient tile locally.
+// Render the porcelain tile using the same geometry as the menu bar template.
 import AppKit
 import Foundation
 import SwiftUI
 
-let scriptURL = URL(fileURLWithPath: CommandLine.arguments[0]).standardizedFileURL
-let rootURL = scriptURL.deletingLastPathComponent().deletingLastPathComponent()
+let rootURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let assetsURL = rootURL.appendingPathComponent(".tmp", isDirectory: true)
 
 let masterPNGURL = assetsURL.appendingPathComponent("app-icon-1024.png")
@@ -59,34 +57,27 @@ func renderIcon(pixels: Int) -> Data {
     let gradient = CGGradient(
         colorsSpace: colorSpace,
         colors: [
-            CGColor(colorSpace: colorSpace, components: [0.07, 0.72, 0.97, 1.0])!,
-            CGColor(colorSpace: colorSpace, components: [0.31, 0.13, 0.84, 1.0])!,
+            CGColor(colorSpace: colorSpace, components: [1.0, 1.0, 1.0, 1.0])!,
+            CGColor(colorSpace: colorSpace, components: [0.91, 0.915, 0.93, 1.0])!,
         ] as CFArray,
         locations: [0.0, 1.0]
     )!
     ctx.drawLinearGradient(
         gradient,
-        start: CGPoint(x: 100, y: 924),
-        end: CGPoint(x: 924, y: 100),
-        options: []
+        start: CGPoint(x: 375, y: 924),
+        end: CGPoint(x: 620, y: 100),
+        options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]
     )
 
-    ctx.setShadow(offset:CGSize(width:0,height:-10*scale),blur:20*scale,color: CGColor(red:0,green:0.08,blue:0.4,alpha:0.2))
-    for (i,h) in [225,430,325].enumerated() {
-        let rect = CGRect(x:250+184*i,y:320,width:148,height:h)
-        ctx.addPath(CGPath(roundedRect:rect,cornerWidth:60,cornerHeight:60,transform:nil))
-        ctx.setFillColor(CGColor(red:1,green:1,blue:1,alpha:[0.72,1,0.9][i]))
-        ctx.fillPath()
-    }
-    ctx.setShadow(offset:.zero,blur:0,color:nil)
-    ctx.setFillColor(CGColor(red:1,green:1,blue:1,alpha:0.68))
-    ctx.addPath(CGPath(roundedRect:CGRect(x:239,y:230,width:546,height:42),cornerWidth:21,cornerHeight:21,transform:nil))
-    ctx.fillPath()
+    DoubleRing.draw(
+        in: ctx, rect: CGRect(x: 224, y: 224, width: 576, height: 576),
+        small: pixels <= 48, ink: CGColor(red: 0.055, green: 0.055, blue: 0.06, alpha: 1)
+    )
 
     // Subtle inner rim keeps the light tile distinct against light backgrounds (Finder / light Dock).
     ctx.addPath(squircle)
-    ctx.setStrokeColor(CGColor(colorSpace: colorSpace, components: [1,1,1,0.24])!)
-    ctx.setLineWidth(8)
+    ctx.setStrokeColor(CGColor(colorSpace: colorSpace, components: [1,1,1,0.72])!)
+    ctx.setLineWidth(6)
     ctx.strokePath()
     ctx.restoreGState()
 
@@ -100,6 +91,7 @@ func renderIcon(pixels: Int) -> Data {
 
 let masterPNG = renderIcon(pixels: 1024)
 try masterPNG.write(to: masterPNGURL)
+try renderIcon(pixels: 256).write(to: assetsURL.appendingPathComponent("icon.png"))
 
 func block(_ type:String,_ data:Data) -> Data {
     var length = UInt32(data.count + 8).bigEndian
