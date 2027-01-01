@@ -4,7 +4,7 @@
 
 在 macOS 菜单栏里查看 Codex 和 Antigravity 的剩余额度、重置时间与当前账号。点击其他账号后，先确认再切换。
 
-[下载 Mac 版](https://github.com/XL-S224/codex-vista/releases/latest) · [致谢](ACKNOWLEDGEMENTS.md) · [MIT 许可证](LICENSE)
+[下载 Mac 版](https://github.com/shixl224/codex-vista/releases/latest) · [致谢](ACKNOWLEDGEMENTS.md) · [MIT 许可证](LICENSE)
 
 | 浅色模式 | 深色模式 |
 | :---: | :---: |
@@ -30,7 +30,7 @@
 
 账号、登录信息、设置和用量缓存在本机保存。管理模式会读取和更新本地登录状态，并通过相应服务查询用量。请勿公开账号目录、认证文件或带有真实邮箱的截图。Vista 与原版共享数据，请避免并行管理，同步修改和删除账号会影响原版。
 
-本版没有自动更新功能。新版本会在 [Releases](https://github.com/XL-S224/codex-vista/releases) 发布。
+本版没有自动更新功能。新版本会在 [Releases](https://github.com/shixl224/codex-vista/releases) 发布。
 
 ## 从源码构建
 
